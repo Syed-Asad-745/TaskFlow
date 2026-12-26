@@ -1,6 +1,6 @@
 export default function TaskForm() {
   return (
-    <form className="flex gap-6 w-full border border-gray-300 rounded-xl px-6 py-4 shadow-[0px_0px_4px_lightblue]">
+    <form className="flex gap-6 w-full border border-gray-300 rounded-xl px-6 py-4 shadow-[0px_0px_4px_lightgray]">
       <input
         type="text"
         placeholder=".....Enter task here....."

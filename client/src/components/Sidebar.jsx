@@ -1,6 +1,6 @@
 export default function Sidebar() {
   return (
-    <aside className="h-full flex flex-col items-center p-6 bg-gray-50 w-60 border-r border-gray-300">
+    <aside className="h-full flex flex-col items-center p-6 fixed bg-gray-50 w-60 border-r border-gray-300">
       <h1 className="w-full text-2xl">TaskFlow</h1>
       <hr className="w-full border border-gray-300 my-4" />
       <nav className="w-full flex flex-col items-center gap-1">
