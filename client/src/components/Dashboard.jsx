@@ -6,6 +6,18 @@ import { useEffect, useState } from "react";
 export default function Dashboard() {
   const [tasks, setTasks] = useState([]);
 
+  function handleAddTask(newTask) {
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+  }
+
+  function handleDeleteTask(taskId) {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  }
+
+  function handleCompleteTask(updatedTask) {
+    setTasks((prevTasks) => prevTasks.map((task) => (task.id === updatedTask.id ? updatedTask : task)));
+  }
+
   useEffect(() => {
     async function fetchTasks() {
       const response = await fetch("http://localhost:3000/api/tasks");
@@ -24,8 +36,12 @@ export default function Dashboard() {
         <p>Welcome to your personal Task management page!</p>
       </div>
       <StatCards />
-      <TaskForm />
-      <TaskList tasks={tasks} />
+      <TaskForm onAddTask={handleAddTask} />
+      <TaskList
+        tasks={tasks}
+        onDeleteTask={handleDeleteTask}
+        onCompleteTask={handleCompleteTask}
+      />
     </main>
   );
 }

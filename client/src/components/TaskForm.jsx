@@ -1,9 +1,45 @@
-export default function TaskForm() {
+import { useState } from "react";
+
+export default function TaskForm({ onAddTask }) {
+  const userId = 1;
+  const [formValue, setFormValue] = useState("");
+
+  async function handleFormSubmit(e) {
+    e.preventDefault();
+    if (formValue.trim().length === 0) return;
+    try {
+      const response = await fetch("http://localhost:3000/api/tasks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user_id: userId,
+          title: formValue.trim(),
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to add task");
+      }
+      const newTask = await response.json();
+      onAddTask(newTask);
+      setFormValue("");
+    } catch (error) {
+      console.error(error);
+    }
+  }
   return (
-    <form className="flex gap-6 w-full border border-gray-300 rounded-xl px-6 py-4 shadow-[0px_0px_4px_lightgray]">
+    <form
+      onSubmit={handleFormSubmit}
+      className="flex gap-6 w-full border border-gray-300 rounded-xl px-6 py-4 shadow-[0px_0px_4px_lightgray]"
+    >
       <input
         type="text"
         placeholder=".....Enter task here....."
+        value={formValue}
+        onChange={(e) => {
+          setFormValue(e.target.value);
+        }}
         className="w-full outline-none text-center text-xl"
       />
       <button
