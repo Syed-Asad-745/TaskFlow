@@ -3,8 +3,18 @@ import TaskForm from "./TaskForm";
 import TaskList from "./TaskList";
 import { useEffect, useState } from "react";
 
-export default function Dashboard() {
+export default function Dashboard({ taskFilter, setTaskFilter }) {
   const [tasks, setTasks] = useState([]);
+
+  const filteredTasks = tasks.filter((task) => {
+    if (taskFilter === "active") {
+      return !task.completed;
+    }
+    if (taskFilter === "completed") {
+      return task.completed;
+    }
+    return true;
+  });
 
   function handleAddTask(newTask) {
     setTasks((prevTasks) => [...prevTasks, newTask]);
@@ -35,10 +45,13 @@ export default function Dashboard() {
         <h1 className="text-3xl">Dashboard</h1>
         <p>Welcome to your personal Task management page!</p>
       </div>
-      <StatCards />
+      <StatCards
+        tasks={tasks}
+        setTaskFilter={setTaskFilter}
+      />
       <TaskForm onAddTask={handleAddTask} />
       <TaskList
-        tasks={tasks}
+        tasks={filteredTasks}
         onDeleteTask={handleDeleteTask}
         onCompleteTask={handleCompleteTask}
       />
