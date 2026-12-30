@@ -12,7 +12,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
     <div className="flex gap-6">
       <div
         onClick={() => setTaskFilter("all")}
-        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-sky-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-sky-300 hover:shadow-[0px_4px_8px_gray] transition"
+        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-sky-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-sky-400 hover:shadow-[0px_4px_8px_gray] transition"
       >
         <div>
           <p>All Tasks</p>
@@ -26,7 +26,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
       </div>
       <div
         onClick={() => setTaskFilter("active")}
-        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-red-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-red-300 hover:shadow-[0px_4px_8px_gray] transition"
+        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-red-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-red-400 hover:shadow-[0px_4px_8px_gray] transition"
       >
         <div>
           <p>Active Tasks</p>
@@ -40,7 +40,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
       </div>
       <div
         onClick={() => setTaskFilter("completed")}
-        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-lime-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-lime-300 hover:shadow-[0px_4px_8px_gray] transition"
+        className="h-50 w-full flex justify-evenly items-center cursor-pointer bg-lime-200 rounded-xl shadow-[0px_0px_4px_lightgray] hover:-translate-y-2 hover:bg-lime-400 hover:shadow-[0px_4px_8px_gray] transition"
       >
         <div>
           <p>Completed Tasks</p>

@@ -15,9 +15,7 @@ export default function App() {
         const response = await fetch("http://localhost:3000/api/me", {
           credentials: "include",
         });
-        if (!response.ok) {
-          console.error(response.error);
-        }
+        if (!response.ok) return;
         const data = await response.json();
         setLoggedIn(Boolean(data.userId));
       } catch (error) {
@@ -44,6 +42,7 @@ export default function App() {
           <Sidebar
             taskFilter={taskFilter}
             setTaskFilter={setTaskFilter}
+            setLoggedIn={setLoggedIn}
           />
           <Dashboard
             taskFilter={taskFilter}

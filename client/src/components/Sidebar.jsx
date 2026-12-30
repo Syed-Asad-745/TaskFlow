@@ -1,4 +1,22 @@
-export default function Sidebar({ taskFilter, setTaskFilter }) {
+// Sidebar.jsx
+export default function Sidebar({ taskFilter, setTaskFilter, setLoggedIn }) {
+  async function handleLogout() {
+    try {
+      const response = await fetch("http://localhost:3000/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
+      setLoggedIn(false);
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  }
+
   return (
     <aside className="h-full flex flex-col items-center p-6 fixed bg-gray-50 w-60 border-r border-gray-300">
       <h1 className="w-full text-2xl">TaskFlow</h1>
@@ -23,7 +41,12 @@ export default function Sidebar({ taskFilter, setTaskFilter }) {
           Completed
         </button>
       </nav>
-      <button className="w-full mt-auto px-4 py-2 bg-transparent rounded-md text-xs text-blue-500 font-bold cursor-pointer hover:bg-blue-500 hover:text-white transition">Logout</button>
+      <button
+        onClick={handleLogout}
+        className="w-full mt-auto px-4 py-2 bg-transparent rounded-md text-xs text-blue-500 font-bold cursor-pointer hover:bg-blue-500 hover:text-white transition"
+      >
+        Logout
+      </button>
     </aside>
   );
 }

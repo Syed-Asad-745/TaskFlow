@@ -25,6 +25,7 @@ export default function TaskList({ tasks, onDeleteTask, onCompleteTask }) {
     try {
       const response = await fetch(`http://localhost:3000/api/tasks/${task_id}`, {
         method: "DELETE",
+        credentials: "include",
       });
       if (!response.ok) {
         throw new Error("Failed to delete task");
@@ -37,7 +38,7 @@ export default function TaskList({ tasks, onDeleteTask, onCompleteTask }) {
 
   return (
     <div className="flex flex-col justify-center items-center w-full border border-gray-300 shadow-[0px_0px_4px_lightgray] rounded-xl p-6">
-      <h2 className="text-xl underline mb-6">Your TaskList</h2>
+      <h2 className="text-xl underline mb-6">{tasks.length === 0 ? "Nothing here" : "Your TaskList"}</h2>
 
       {tasks.map((task) => (
         <div

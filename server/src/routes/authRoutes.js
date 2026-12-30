@@ -118,4 +118,37 @@ router.get("/me", async (req, res) => {
   }
 });
 
+
+router.post("/logout", async (req, res) => {
+  try {
+    if (!req.session) {
+      return res.status(200).json({ message: "Already logged out" });
+    }
+
+    await new Promise((resolve, reject) => {
+      req.session.destroy((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+    res.clearCookie("connect.sid", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      path: "/",
+    });
+
+    return res.status(200).json({
+      message: "Logout successful",
+    });
+  } catch (error) {
+    console.error("Logout error:", error);
+    return res.status(500).json({
+      error: "Internal server error",
+    });
+  }
+});
+
+
 export default router;
