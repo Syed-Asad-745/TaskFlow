@@ -12,7 +12,7 @@ export default function App() {
   useEffect(() => {
     async function checkAuth() {
       try {
-        const response = await fetch("http://localhost:3000/api/me", {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/me`, {
           credentials: "include",
         });
         if (!response.ok) return;

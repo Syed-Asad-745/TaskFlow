@@ -8,7 +8,7 @@ export default function TaskForm({ onAddTask }) {
     try {
       const trimmedFormValue = formValue.trim();
       if (trimmedFormValue.length === 0) return;
-      const response = await fetch("http://localhost:3000/api/tasks", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

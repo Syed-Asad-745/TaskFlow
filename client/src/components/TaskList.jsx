@@ -1,7 +1,7 @@
 export default function TaskList({ tasks, onDeleteTask, onCompleteTask }) {
   async function handleComplete(task_id, task_completed) {
     try {
-      const response = await fetch(`http://localhost:3000/api/tasks/${task_id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks/${task_id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -23,7 +23,7 @@ export default function TaskList({ tasks, onDeleteTask, onCompleteTask }) {
 
   async function handleDelete(task_id) {
     try {
-      const response = await fetch(`http://localhost:3000/api/tasks/${task_id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks/${task_id}`, {
         method: "DELETE",
         credentials: "include",
       });

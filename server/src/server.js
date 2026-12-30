@@ -14,12 +14,15 @@ const pgSession = connectPgSimple(session);
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://task-flow-pied-nu.vercel.app",
     credentials: true,
   }),
 );
 
 app.use(express.json());
+
+app.set("trust proxy", 1);
+const isProduction = process.env.VERCEL_ENV === "production";
 
 app.use(
   session({
@@ -33,8 +36,9 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: false,
-      maxAge: 1000 * 60 * 60 * 24,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 1000 * 60 * 60 * 24 * 7,
     },
   }),
 );

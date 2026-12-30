@@ -30,7 +30,7 @@ export default function Dashboard({ taskFilter, setTaskFilter }) {
 
   useEffect(() => {
     async function fetchTasks() {
-      const response = await fetch("http://localhost:3000/api/tasks", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks`, {
         credentials: "include",
       });
       if (!response.ok) {
