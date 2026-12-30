@@ -19,7 +19,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
           <p className="text-6xl text-center">{tasks.length}</p>
         </div>
         <img
-          src="../../public/alltasks.png"
+          src="/alltasks.png"
           alt="All Tasks Image"
           className="h-12 w-12"
         />
@@ -33,7 +33,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
           <p className="text-6xl text-center">{activeTasks}</p>
         </div>
         <img
-          src="../../public/clock.png"
+          src="/clock.png"
           alt="All Tasks Image"
           className="h-12 w-12"
         />
@@ -47,7 +47,7 @@ export default function StatCards({ tasks, setTaskFilter }) {
           <p className="text-6xl text-center">{completedTasks}</p>
         </div>
         <img
-          src="../../public/check-mark.png"
+          src="/check-mark.png"
           alt="All Tasks Image"
           className="h-12 w-12"
         />
