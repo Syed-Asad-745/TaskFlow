@@ -1,21 +1,21 @@
 import { useState } from "react";
 
 export default function TaskForm({ onAddTask }) {
-  const userId = 1;
   const [formValue, setFormValue] = useState("");
 
   async function handleFormSubmit(e) {
     e.preventDefault();
-    if (formValue.trim().length === 0) return;
     try {
+      const trimmedFormValue = formValue.trim();
+      if (trimmedFormValue.length === 0) return;
       const response = await fetch("http://localhost:3000/api/tasks", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({
-          user_id: userId,
-          title: formValue.trim(),
+          title: trimmedFormValue,
         }),
       });
       if (!response.ok) {

@@ -6,6 +6,7 @@ export default function TaskList({ tasks, onDeleteTask, onCompleteTask }) {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({
           completed: task_completed,
         }),
